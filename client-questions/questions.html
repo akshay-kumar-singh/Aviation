@@ -17,14 +17,16 @@
   body { margin: 0; padding: 0 17mm; color: var(--ink); font: 11.25pt/1.45 Hind, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; counter-reset: q; }
   h1, h2 { margin: 0; font-family: Marcellus, serif; font-weight: 400; text-wrap: balance; }
   p { margin: 0; }
-  .cover { margin: 0 -17mm; height: 72mm; padding: 11.5mm 17mm 0; overflow: hidden; background: #02113c url(images/cover.jpg) center / 100% 100%; color: #fff; }
+  .cover { margin: 0 -17mm; height: 62mm; padding: 8mm 17mm 0; overflow: hidden; background: #02113c url(images/cover.jpg) center 25% / cover; color: #fff; }
   .cover img { display: block; width: 39mm; }
-  .cover h1 { margin-top: 6mm; font-size: 21.5pt; line-height: 1.16; }
-  .intro { margin-top: 6.5mm; font-size: 12pt; }
+  .cover h1 { margin-top: 4mm; font-size: 21.5pt; line-height: 1.16; }
+  .intro { margin-top: 5mm; font-size: 12pt; }
   .intro a { color: var(--gold-ink); font-weight: 600; text-underline-offset: 0.2em; }
   .how { margin-top: 4mm; padding: 4mm 5mm 3mm; border-radius: 3mm; background: #eef1f7; }
   .how b { font-weight: 600; }
-  h2 { margin: 10mm 0 1mm; font-size: 18pt; line-height: 1.2; break-after: avoid; }
+  .now { background: none; border: 0.3mm solid var(--gold); }
+  .now ol { margin: 0.5mm 0; padding-left: 5mm; }
+  h2 { margin: 9mm 0 1mm; font-size: 18pt; line-height: 1.2; break-after: avoid; }
   .for { color: var(--soft); break-after: avoid; }
   ol.qs { margin: 0; padding: 0; list-style: none; }
   .q { position: relative; margin-top: 5mm; padding-left: 11mm; break-inside: avoid; counter-increment: q; }
@@ -67,15 +69,24 @@
   <h1>Your new website:<br>questions before we build</h1>
 </header>
 
-<p class="intro">Please open the preview website first: <a href="https://vayusetu-aviation.netlify.app/">vayusetu-aviation.netlify.app</a><br>To finish it, we need some decisions from you. Question 1 matters most: it decides what we build, how long it takes and what it costs.</p>
-<p class="how"><b>How to answer:</b> send us the question number and letter on WhatsApp or email, like <b>1B, 4A, 12C</b>. A voice note is fine too. Not sure about something? Say “not sure” and we’ll talk it through. Short on time? Start with the ones marked “Answer first”.</p>
+<p class="intro">Please open the preview website first: <a href="https://vayusetu-aviation.netlify.app/">vayusetu-aviation.netlify.app</a><br>To finish it, we need some decisions from you. Question 1 matters most: it decides the work, time and cost.</p>
+<div class="how now">
+  <p><b>How the preview works now</b></p>
+  <ol>
+    <li>A customer fills in the trip form and presses “Continue in email”.</li>
+    <li>Their own email app opens with the request already written. They press Send.</li>
+    <li>You get the email at <b>vayusetuaviation.air@gmail.com</b> and reply to the customer yourself.</li>
+  </ol>
+  <p>If they don’t press Send, you get nothing. The website doesn’t save requests, confirm bookings or take payments.</p>
+</div>
+<p class="how"><b>How to answer:</b> send us the question number and letter on WhatsApp or email, like <b>1B, 4A, 12C</b>. A voice note is fine too. Short on time? Start with the ones marked “Answer first”.</p>
 
 <h2>What should the website do?</h2>
 <ol class="qs">
 <li class="q first">
   <p>Which of these is closest to what you want?</p>
   <table>
-    <thead><tr><th>Option</th><th>What the customer does</th><th>What you do</th><th>What it needs</th></tr></thead>
+    <thead><tr><th>Option</th><th>The customer</th><th>You</th><th>What it needs</th></tr></thead>
     <tbody>
       <tr><th><span>A</span>Showcase</th><td>Reads about you, then calls, sends a WhatsApp or visits you</td><td>Handle every booking yourself, as you do now</td><td>The website only</td></tr>
       <tr><th><span>B</span>Enquiry</th><td>Fills in the route, date and passengers</td><td>Get the request straight away, then call back with a price</td><td>A request form, alerts to you and a list of all requests</td></tr>
