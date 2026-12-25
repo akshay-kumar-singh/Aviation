@@ -4,20 +4,17 @@ import { ArrowLeftRight, ArrowRight } from 'lucide-react'
 import { CITIES } from '../data/airfields.js'
 import { AVERAGES, clockAfter, estimate, formatDuration } from '../lib/route.js'
 import AirBridge from './AirBridge.jsx'
+import CityPicker from './CityPicker.jsx'
 import NameBridge from './NameBridge.jsx'
 
 const byCode = (code) => CITIES.find((city) => city.code === code)
 
-function CitySelect({ label, value, onChange }) {
+function CityField({ id, label, value, onChange }) {
   return (
-    <label className="route__field">
-      <span>{label}</span>
-      <select value={value.code} onChange={(event) => onChange(byCode(event.target.value))}>
-        {CITIES.map((city) => (
-          <option key={city.code} value={city.code}>{city.name}</option>
-        ))}
-      </select>
-    </label>
+    <div className="route__field">
+      <label htmlFor={id}>{label}</label>
+      <CityPicker id={id} value={value.name} onChange={(_, city) => onChange(city)} />
+    </div>
   )
 }
 
@@ -44,12 +41,12 @@ export default function RoutePlanner() {
           <p className="lede">Our name is what we do. Pick two cities and see how little of your day the journey takes.</p>
 
           <div className="route__form">
-            <CitySelect label="From" value={from} onChange={setFrom} />
+            <CityField id="route-from" label="From" value={from} onChange={setFrom} />
             <button type="button" className="route__swap" onClick={() => setRoute([to, from])}>
               <ArrowLeftRight aria-hidden="true" />
               <span className="sr-only">Swap the two cities</span>
             </button>
-            <CitySelect label="To" value={to} onChange={setTo} />
+            <CityField id="route-to" label="To" value={to} onChange={setTo} />
           </div>
 
           <div className="route__result" aria-live="polite">

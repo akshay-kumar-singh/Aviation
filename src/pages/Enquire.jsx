@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ArrowRight, Check, Copy, Globe, Helicopter, Plane, Star } from 'lucide-react'
 import AirBridge from '../components/AirBridge.jsx'
+import CityPicker from '../components/CityPicker.jsx'
 import { CITIES } from '../data/airfields.js'
 import { SERVICES, findService } from '../data/services.js'
 import { SITE } from '../data/site.js'
@@ -125,6 +126,8 @@ export default function Enquire() {
     if (errors[name]) setErrors(({ [name]: _, ...rest }) => rest)
   }
 
+  const setPlace = (name) => (value) => set(name)({ target: { value } })
+
   const input = (name) => ({
     id: name,
     name,
@@ -189,12 +192,11 @@ export default function Enquire() {
 
               <div className="form__row">
                 <Field name="from" label="From" error={errors.from}>
-                  <input {...input('from')} list="cities" autoComplete="off" placeholder="City, airport or place" />
+                  <CityPicker {...input('from')} onChange={setPlace('from')} anyPlace placeholder="City, airport or place" />
                 </Field>
                 <Field name="to" label={form.trip === 'multi' ? 'Final stop' : 'To'} error={errors.to}>
-                  <input {...input('to')} list="cities" autoComplete="off" placeholder="City, airport or place" />
+                  <CityPicker {...input('to')} onChange={setPlace('to')} anyPlace placeholder="City, airport or place" />
                 </Field>
-                <datalist id="cities">{CITIES.map((city) => <option key={city.code} value={city.name} />)}</datalist>
               </div>
 
               <div className="form__row form__row--three">

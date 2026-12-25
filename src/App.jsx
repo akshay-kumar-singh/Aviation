@@ -20,6 +20,7 @@ import './styles/home.css'
 import './styles/route.css'
 import './styles/service.css'
 import './styles/enquire.css'
+import './styles/city.css'
 
 function Layout() {
   const { pathname } = useLocation()
