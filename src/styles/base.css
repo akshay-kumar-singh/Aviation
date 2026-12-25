@@ -1,0 +1,269 @@
+:root {
+  /* Sampled from the client's logo and posters */
+  --night: #020b2a;
+  --navy: #02113c;
+  --navy-up: #0a2052;
+  --gold: #e5ab40;
+  --gold-light: #f9de93;
+  --gold-ink: #85570d; /* gold for text on light backgrounds */
+  --cabin: #e9edf4;
+  --cabin-light: #f7f9fc;
+  --ink: #0a1b45;
+  --ink-soft: #46547a;
+  --sky-soft: #b7c3df;
+  --line-dark: rgb(183 195 223 / 0.22);
+  --line-light: rgb(10 27 69 / 0.16);
+
+  --display: 'Marcellus', 'Optima', 'Palatino Linotype', serif;
+  --text: 'Hind', 'Avenir Next', system-ui, sans-serif;
+  --voice: 'Playfair Display Variable', 'Georgia', serif;
+
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --section: clamp(4.5rem, 10vw, 8.5rem);
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --header: 5.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: #fff;
+  font: 400 1.125rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus, var(--gold-light));
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(82rem + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.lede {
+  max-width: 34em;
+  text-wrap: balance;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+/* The brand's own taglines, set in italics as they are on the posters */
+.voice {
+  font-family: var(--voice);
+  font-style: italic;
+  font-weight: 450;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-height: 3.25rem;
+  padding: 0.35rem 1.65rem 0.2rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    filter 0.2s;
+}
+
+.btn svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: -0.15em;
+  flex: none;
+  transition: translate 0.25s var(--ease);
+}
+
+.btn:hover svg.lucide-arrow-right {
+  translate: 0.25em 0;
+}
+
+.btn--gold {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold) 70%);
+  color: var(--ink);
+}
+
+.btn--gold:hover {
+  filter: brightness(1.07);
+}
+
+.btn--line {
+  border-color: rgb(255 255 255 / 0.45);
+}
+
+.btn--line:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.btn--outline {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: rgb(10 27 69 / 0.07);
+}
+
+.btn--small {
+  min-height: 2.75rem;
+  padding-inline: 1.3rem;
+  font-size: 1rem;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--gold-light);
+  color: var(--ink);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

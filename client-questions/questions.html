@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- To change the questions: edit this file, open it in Chrome, then Print > Save as PDF (A4, "Background graphics" on).
+     Question numbers are automatic, so you can add, remove or reorder freely. -->
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Vayusetu Aviation website: questions before we build</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/marcellus/latin-400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/hind/latin-400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/hind/latin-600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/hind/latin-ext-400.css">
+<style>
+  @page { size: A4; margin: 17mm 0 18mm; @bottom-left { content: "Vayusetu Aviation website questions"; padding-left: 17mm; font: 9pt Hind, sans-serif; color: #5a678a; } @bottom-right { content: counter(page) " of " counter(pages); padding-right: 17mm; font: 9pt Hind, sans-serif; color: #5a678a; } }
+  @page :first { margin-top: 0; }
+  :root { --ink: #0a1b45; --soft: #46547a; --gold: #e5ab40; --gold-ink: #85570d; --line: #c9d0df; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 17mm; color: var(--ink); font: 11.25pt/1.45 Hind, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; counter-reset: q; }
+  h1, h2 { margin: 0; font-family: Marcellus, serif; font-weight: 400; text-wrap: balance; }
+  p { margin: 0; }
+  .cover { margin: 0 -17mm; height: 72mm; padding: 11.5mm 17mm 0; overflow: hidden; background: #02113c url(images/cover.jpg) center / 100% 100%; color: #fff; }
+  .cover img { display: block; width: 39mm; }
+  .cover h1 { margin-top: 6mm; font-size: 21.5pt; line-height: 1.16; }
+  .intro { margin-top: 6.5mm; font-size: 12pt; }
+  .how { margin-top: 4mm; padding: 4mm 5mm 3mm; border-radius: 3mm; background: #eef1f7; }
+  .how b { font-weight: 600; }
+  h2 { margin: 10mm 0 1mm; font-size: 18pt; line-height: 1.2; break-after: avoid; }
+  .for { color: var(--soft); break-after: avoid; }
+  ol.qs { margin: 0; padding: 0; list-style: none; }
+  .q { position: relative; margin-top: 5mm; padding-left: 11mm; break-inside: avoid; counter-increment: q; }
+  .q::before { content: counter(q); position: absolute; left: 0; top: -0.6mm; font: 15pt/1.3 Marcellus, serif; color: var(--gold-ink); }
+  .q > p:first-child { font-weight: 600; }
+  .q.first > p:first-child::after { content: "Answer first"; display: inline-block; margin-left: 2.5mm; padding: 0.35mm 2.4mm 0; border-radius: 3mm; background: var(--gold); font-size: 8.75pt; vertical-align: 0.4mm; white-space: nowrap; }
+  .note { margin-top: 1mm; color: var(--soft); }
+  .a { display: flex; flex-wrap: wrap; gap: 1mm 7mm; margin: 1.6mm 0 0; padding: 0; list-style: none; counter-reset: o; }
+  .a.stack { display: grid; }
+  .a li { position: relative; padding-left: 11mm; counter-increment: o; }
+  .a li::before { content: ""; position: absolute; left: 0; top: 0.75mm; width: 3.6mm; height: 3.6mm; border: 0.3mm solid var(--ink); border-radius: 0.6mm; }
+  .a li::after { content: counter(o, upper-alpha); position: absolute; left: 5.6mm; top: 0; font-weight: 600; }
+  .w { height: 8.5mm; border-bottom: 0.25mm solid #97a2bd; }
+  .w + .w { height: 8mm; }
+  table { width: 100%; margin-top: 3mm; border-collapse: collapse; font-size: 10.5pt; line-height: 1.38; }
+  th, td { padding: 2.4mm 3mm 1.7mm 0; border-bottom: 0.25mm solid var(--line); text-align: left; vertical-align: top; }
+  thead th { border-color: var(--ink); font-weight: 600; }
+  tbody th { position: relative; width: 42mm; padding-left: 11mm; font-weight: 600; white-space: nowrap; }
+  tbody th span { position: absolute; left: 5.6mm; }
+  tbody th::before { content: ""; position: absolute; left: 0; top: 2.9mm; width: 3.6mm; height: 3.6mm; border: 0.3mm solid var(--ink); border-radius: 0.6mm; }
+  tr { break-inside: avoid; }
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 2mm; }
+  .logos figure { margin: 0; }
+  .logos img { display: block; width: 100%; border-radius: 2.5mm; }
+  .logos .a { margin-top: 1.5mm; }
+  .fill { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 0.5mm; }
+  .fill div { height: 9mm; padding-top: 3.2mm; border-bottom: 0.25mm solid #97a2bd; color: var(--soft); font-size: 10.5pt; }
+  .send { margin-top: 10mm; padding: 5mm 6mm 4mm; border-radius: 3mm; background: #02113c; color: #fff; break-inside: avoid; }
+  .send h2 { margin: 0 0 2mm; }
+  .send ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8mm 8mm; margin: 0; padding: 0; list-style: none; }
+  .send li { position: relative; padding-left: 6.5mm; }
+  .send li::before { content: ""; position: absolute; left: 0; top: 0.8mm; width: 3.4mm; height: 3.4mm; border: 0.3mm solid var(--gold); border-radius: 0.6mm; }
+  @media screen { body { max-width: 210mm; margin: auto; padding-bottom: 17mm; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="images/logo.webp" alt="Vayusetu Aviation">
+  <h1>Your new website:<br>questions before we build</h1>
+</header>
+
+<p class="intro">Please open the preview website first. To finish it, we need some decisions from you. Question 1 matters most: it decides what we build, how long it takes and what it costs.</p>
+<p class="how"><b>How to answer:</b> send us the question number and letter on WhatsApp or email, like <b>1B, 4A, 12C</b>. A voice note is fine too. Not sure about something? Say “not sure” and we’ll talk it through. Short on time? Start with the ones marked “Answer first”.</p>
+
+<h2>What should the website do?</h2>
+<ol class="qs">
+<li class="q first">
+  <p>Which of these is closest to what you want?</p>
+  <table>
+    <thead><tr><th>Option</th><th>What the customer does</th><th>What you do</th><th>What it needs</th></tr></thead>
+    <tbody>
+      <tr><th><span>A</span>Showcase</th><td>Reads about you, then calls, sends a WhatsApp or visits you</td><td>Handle every booking yourself, as you do now</td><td>The website only</td></tr>
+      <tr><th><span>B</span>Enquiry</th><td>Fills in the route, date and passengers</td><td>Get the request straight away, then call back with a price</td><td>A request form, alerts to you and a list of all requests</td></tr>
+      <tr><th><span>C</span>Quote and pay</th><td>Sends a request, then pays your quote through a secure link</td><td>Check the aircraft, send the price and the payment link</td><td>Everything in B, plus a payment gateway</td></tr>
+      <tr><th><span>D</span>Full booking</th><td>Signs up, sees prices, books and pays on the website</td><td>Keep aircraft, prices and free dates up to date every day</td><td>Everything in C, plus customer login, a database and an admin panel</td></tr>
+    </tbody>
+  </table>
+</li>
+</ol>
+
+<h2>How you work today</h2>
+<ol class="qs">
+<li class="q">
+  <p>How do customers book with you now? Choose all that apply.</p>
+  <ul class="a"><li>Phone</li><li>WhatsApp</li><li>Email</li><li>In person, at our office or counter</li><li>Through agents or hotels</li></ul>
+</li>
+<li class="q">
+  <p>When a request comes in, who checks the aircraft, who decides the price, and how long does a reply take?</p>
+  <div class="w"></div><div class="w"></div>
+</li>
+<li class="q first">
+  <p>Who operates the aircraft?</p>
+  <ul class="a"><li>We operate our own</li><li>Partners do, and we arrange the trip</li><li>Both</li></ul>
+  <p class="note">This decides the wording. We can’t write “our fleet” if the aircraft belong to someone else.</p>
+</li>
+<li class="q first">
+  <p>Which DGCA operator permit (NSOP or AOP) do the flights run under, yours or a partner’s? May we show the permit number?</p>
+  <p class="note">In February 2026 the DGCA said charter operators must publicly share safety details such as aircraft age and maintenance history. Which of these should the website show?</p>
+  <div class="w"></div>
+</li>
+</ol>
+
+<h2>Services and content</h2>
+<ol class="qs">
+<li class="q">
+  <p>The preview shows the four services from your poster. Is the list right?</p>
+  <ul class="a"><li>Yes</li><li>No, please add or remove some</li></ul>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>What do you include in “Luxury Travel Solutions”? The preview says cars, hotels, meals on board and help at the airport.</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>Which cities or routes should we highlight? Do you also fly abroad?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>Should the website show prices?</p>
+  <ul class="a"><li>No, “price on request”</li><li>“Starting from” prices</li><li>Fixed prices per route</li></ul>
+</li>
+<li class="q">
+  <p>We wrote the text on the preview ourselves. Which parts are wrong, or promise something you can’t offer?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>Do you have your own photos or videos of the aircraft, cabins and team?</p>
+  <ul class="a"><li>Yes, we’ll send them</li><li>No, we need a photo shoot</li><li>No, use stock photos</li></ul>
+  <p class="note">The preview uses the pictures from your posters.</p>
+</li>
+<li class="q">
+  <p>Which languages do you need?</p>
+  <ul class="a"><li>English only</li><li>English and Hindi</li><li>Others too</li></ul>
+</li>
+</ol>
+
+<h2>Brand and contact details</h2>
+<ol class="qs">
+<li class="q first">
+  <p>Your logo file and your posters use two different symbols. Which one is final?</p>
+  <div class="logos">
+    <img src="images/logo-a.jpg" alt="Letter V with an orbit line and an aeroplane">
+    <img src="images/logo-b.jpg" alt="Letter V with a wing on the left and an aeroplane on the right">
+  </div>
+  <ul class="a" style="display:grid;grid-template-columns:1fr 1fr;gap:5mm"><li>From the logo file, used on the preview</li><li>From the posters</li></ul>
+  <p class="note">Please send the original file too: AI, SVG, PDF, or a large PNG with a clear background.</p>
+</li>
+<li class="q first">
+  <p>What contact details should we show?</p>
+  <div class="fill"><div>Phone</div><div>WhatsApp</div><div>Office address</div><div>Working hours</div><div>Instagram, Facebook, LinkedIn</div><div>Email, if not vayusetuaviation.air@gmail.com</div></div>
+</li>
+<li class="q">
+  <p>What are your registered company name and GST number, for the footer, policies and invoices?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>What proof can we show? Customer reviews, well-known clients, certificates, years in business. Only what’s true and approved by the customer.</p>
+  <div class="w"></div>
+</li>
+</ol>
+
+<h2>Domain, email and hosting</h2>
+<ol class="qs">
+<li class="q first">
+  <p>Do you already own a domain name (your website address)?</p>
+  <ul class="a"><li>Yes. Which one, and who has the login?</li><li>No, please buy one</li><li>Not sure</li></ul>
+  <p class="note">If not, which names would you like, and in whose name should it be registered?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>Do you want email addresses on your own domain, such as bookings@yourdomain?</p>
+  <ul class="a"><li>Yes. How many?</li><li>No, we’ll stay with Gmail</li></ul>
+</li>
+<li class="q">
+  <p>Who should look after hosting, the service that keeps the website online?</p>
+  <ul class="a"><li>You arrange and manage it</li><li>We already have hosting</li><li>Not sure</li></ul>
+  <p class="note">A showcase website needs only simple hosting. Requests, payments and logins also need a server and a database, which cost more to run.</p>
+</li>
+</ol>
+
+<h2>Requests and bookings</h2>
+<p class="for">Answer these if you chose B, C or D in question 1.</p>
+<ol class="qs">
+<li class="q">
+  <p>How do you want to receive new requests? Choose all that apply.</p>
+  <ul class="a"><li>Email</li><li>WhatsApp</li><li>SMS</li><li>An admin page our team can open</li></ul>
+</li>
+<li class="q">
+  <p>The preview form asks for service, route, date, time, passengers, name, phone, email and notes. What else do you need?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>When does a request become a confirmed booking?</p>
+  <ul class="a"><li>When we confirm it</li><li>When an advance is paid</li><li>Straight away, online</li></ul>
+</li>
+<li class="q">
+  <p>How many people on your side will handle requests? Should everyone see everything, including prices and customer details?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>What are your rules for cancellations, date changes, bad weather and refunds?</p>
+  <div class="w"></div><div class="w"></div>
+</li>
+</ol>
+
+<h2>Payments</h2>
+<p class="for">Answer these if you chose C or D in question 1.</p>
+<ol class="qs">
+<li class="q">
+  <p>How should customers pay?</p>
+  <ul class="a"><li>Bank transfer, outside the website</li><li>A payment link we send with the quote</li><li>On the website while booking</li></ul>
+</li>
+<li class="q">
+  <p>How much do they pay to confirm?</p>
+  <ul class="a"><li>The full amount</li><li>An advance of ______ %, and the rest before the flight</li></ul>
+</li>
+<li class="q">
+  <p>Which payment gateway would you like?</p>
+  <ul class="a"><li>Razorpay</li><li>Stripe</li><li>One we already use</li></ul>
+</li>
+<li class="q">
+  <p>Who pays the gateway fee?</p>
+  <ul class="a"><li>We do</li><li>We add it to the customer’s price</li></ul>
+  <p class="note">For example, Razorpay’s standard fee is 2% plus GST on each payment. On ₹5,00,000 that is about ₹11,800.</p>
+</li>
+<li class="q">
+  <p>Do you need to accept foreign cards or currencies?</p>
+  <ul class="a"><li>Yes</li><li>No</li></ul>
+</li>
+<li class="q">
+  <p>Which of these do you have ready? The payment company will ask for them.</p>
+  <ul class="a"><li>Company registration</li><li>Business PAN</li><li>GST certificate</li><li>Current account</li></ul>
+</li>
+</ol>
+
+<h2>Customer login and data</h2>
+<p class="for">Answer these if you chose C or D in question 1.</p>
+<ol class="qs">
+<li class="q">
+  <p>Do customers need an account?</p>
+  <ul class="a stack"><li>No, they book as a guest</li><li>Yes, created for them while they book</li><li>Yes, they must sign up before they can book</li></ul>
+</li>
+<li class="q">
+  <p>How should they log in?</p>
+  <ul class="a"><li>Mobile number and a code (OTP)</li><li>Email and password</li><li>Google account</li></ul>
+</li>
+<li class="q">
+  <p>What should they see after logging in? Choose all that apply.</p>
+  <ul class="a"><li>Trips and their status</li><li>Quotes</li><li>Invoices</li><li>Saved passengers</li></ul>
+</li>
+<li class="q">
+  <p>Which customer details do you want to keep, and for how long?</p>
+  <p class="note">India’s data protection law asks for clear consent and a reason for each detail you collect. The main rules apply from May 2027.</p>
+  <div class="w"></div>
+</li>
+</ol>
+
+<h2>Launch and after</h2>
+<ol class="qs">
+<li class="q first">
+  <p>When do you want to go live? Is there an event or date we should aim for?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>Who gives the final approval on design and text? One name and phone number, please.</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>What budget do you have in mind, for building the website and for running it each year?</p>
+  <div class="w"></div>
+</li>
+<li class="q">
+  <p>After launch, who changes text, photos and prices?</p>
+  <ul class="a"><li>You do it for us</li><li>Our team, through a simple editing page</li></ul>
+</li>
+<li class="q">
+  <p>Do you want help being found online?</p>
+  <ul class="a"><li>Google search and Maps</li><li>Paid ads on Google or Instagram</li><li>Not now</li></ul>
+</li>
+<li class="q">
+  <p>Which two or three websites do you like, and what do you like about them?</p>
+  <div class="w"></div>
+</li>
+</ol>
+
+<section class="send">
+  <h2>Please send us</h2>
+  <ul>
+    <li>Your final logo file</li>
+    <li>Photos you have the right to use</li>
+    <li>Phone, WhatsApp and office address</li>
+    <li>Company name, GST and permit details</li>
+    <li>Your corrections to the preview text</li>
+    <li>Your domain login, if you have a domain</li>
+  </ul>
+</section>
+</body>
+</html>

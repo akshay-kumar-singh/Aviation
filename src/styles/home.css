@@ -1,0 +1,328 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(38rem, 100svh, 68rem);
+  overflow: hidden;
+  /* Continues the left edge of the photograph across wide screens */
+  background: linear-gradient(#051933, #011c40 12%, #031f47 25%, #1b2f51 40%, #323f5c 55%, #494f6a 66%, #5d5a68 79%, #4d5063 83%, #333f5b 86%, #182b4c 92%, #072043);
+}
+
+.hero__scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  aspect-ratio: 2398 / 1828;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 54%);
+  mask-image: linear-gradient(90deg, transparent 18%, #000 54%);
+}
+
+.hero__scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Quietens the dusk sky behind the words */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(2 17 60 / 0.75), rgb(2 17 60 / 0.5) 42%, transparent 74%);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  padding-block: calc(var(--header) + 1.5rem) 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.85rem, 6.1vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: initial;
+}
+
+.hero h1 em {
+  display: block;
+  margin-top: 0.02em;
+  background: linear-gradient(100deg, var(--gold-light), var(--gold) 45%, #c98d28 60%, var(--gold-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--voice);
+  font-weight: 700;
+  font-size: 1.42em;
+  line-height: 0.98;
+}
+
+.hero__swoosh {
+  width: min(33rem, 82%);
+  margin-top: 0.4rem;
+  overflow: visible;
+  fill: var(--gold);
+  animation: swoosh 1.3s 0.25s var(--ease) backwards;
+}
+
+@keyframes swoosh {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+.hero .lede {
+  max-width: 23em;
+  margin-top: 1.1rem;
+}
+
+.hero .actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 11/10) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: linear-gradient(#031534, #0a2453 45%, #2a3e6b 68%, #15274c);
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__copy {
+    padding-block: calc(var(--header) + 1.75rem) 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 11.6vw, 5.5rem);
+  }
+
+  .hero__scene {
+    position: static;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1190 / 1084;
+    margin-top: -1.75rem;
+    -webkit-mask-image: linear-gradient(transparent, #000 34%);
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+}
+
+/* ---------- Services: the cabin wall ---------- */
+.services {
+  padding-block: var(--section);
+  background: linear-gradient(var(--cabin-light), var(--cabin));
+  color: var(--ink);
+}
+
+.services__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services__head .lede {
+  color: var(--ink-soft);
+}
+
+.services__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+@media (max-width: 759px) {
+  .services__row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .services .service-link {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 36vw) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .services .service-link__text {
+    padding: 0;
+  }
+
+  .services .service-link strong {
+    font-size: 1.4rem;
+  }
+}
+
+/* ---------- Why choose us ---------- */
+.why {
+  padding-block: var(--section);
+  background: var(--navy);
+}
+
+.why__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+}
+
+.why__head .voice {
+  color: var(--gold-light);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+}
+
+.why__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.why li {
+  padding-inline: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+.why li + li {
+  border-left: 1px solid;
+  border-image: linear-gradient(transparent, var(--gold) 30%, var(--gold) 70%, transparent) 1;
+}
+
+.why li:first-child {
+  padding-left: 0;
+}
+
+.why li:last-child {
+  padding-right: 0;
+}
+
+.why svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--gold);
+}
+
+.why h3 {
+  margin-top: 1.25rem;
+}
+
+.why p {
+  margin-top: 0.6rem;
+  color: var(--sky-soft);
+}
+
+@media (max-width: 1023px) {
+  .why__row {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.75rem 0;
+  }
+
+  .why li:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .why li:nth-child(even) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .why__row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .why li,
+  .why li:nth-child(n) {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 1.1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .why svg {
+    grid-row: span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .why h3 {
+    margin-top: 0.1rem;
+  }
+}
+
+/* ---------- Closing: the skyline at dusk ---------- */
+.closing {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--navy), #0c1c48 18%, #1a2a56 40%, #35456f 60%, #6b6880 71%, #76636d 80%, #6a5050 88%, #5d3f38 94%, #110d15);
+}
+
+.closing__scene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(68.75rem, 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%), linear-gradient(transparent, #000 45%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.closing__scene img {
+  width: 100%;
+}
+
+.closing__copy {
+  position: relative;
+  padding-block: clamp(5rem, 9vw, 8rem) clamp(15rem, 30vw, 24rem);
+}
+
+.closing h2 {
+  max-width: 14em;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+}
+
+.closing .lede {
+  margin-top: 1.1rem;
+}
+
+.closing .actions {
+  margin-top: 2rem;
+}
+
+@media (max-width: 759px) {
+  .closing__scene {
+    right: -4%;
+    width: 128%;
+  }
+}
+
+/* ---------- 404 ---------- */
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 80svh;
+  padding-block: calc(var(--header) + 3rem) 5rem;
+}
+
+.not-found .lede {
+  margin-top: 1.25rem;
+}
+
+.not-found .actions {
+  margin-top: 2rem;
+}

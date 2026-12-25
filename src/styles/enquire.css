@@ -1,0 +1,306 @@
+.enquire {
+  --focus: var(--ink);
+  padding-block: calc(var(--header) + clamp(2rem, 5vw, 4rem)) var(--section);
+  background: linear-gradient(var(--cabin-light), var(--cabin));
+  color: var(--ink);
+}
+
+.enquire__head .lede {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.enquire h1 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+}
+
+.enquire__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.enquire__side {
+  position: sticky;
+  top: calc(var(--header) + 1.5rem);
+}
+
+.form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.form__row--three {
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+}
+
+.field label,
+.choice legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.field label span {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 1rem 0.4rem;
+  border: 1px solid #8f9bb8;
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+.field select {
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230a1b45' stroke-width='1.6'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 1rem center / 0.75rem;
+  appearance: none;
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field ::placeholder {
+  color: #6b7798;
+  opacity: 1;
+}
+
+.field :is(input, select, textarea):hover {
+  border-color: var(--ink);
+}
+
+.field[data-invalid='true'] :is(input, select, textarea) {
+  border-color: #b3261e;
+  box-shadow: inset 0 0 0 1px #b3261e;
+}
+
+.field__error {
+  margin-top: 0.4rem;
+  color: #a0201a;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.choice__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choice__row--services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice label > span {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 1.25rem 0.4rem;
+  border: 1px solid #8f9bb8;
+  border-radius: 0.75rem;
+  background: #fff;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.choice__row--services label > span {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.8rem;
+}
+
+.choice svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--gold-ink);
+}
+
+.choice label:hover > span {
+  border-color: var(--ink);
+}
+
+.choice input:checked + span {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
+.choice input:checked + span svg {
+  color: var(--gold-light);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.form__note {
+  margin-top: -0.75rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* ---------- Trip summary ---------- */
+.trip {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: radial-gradient(20rem 16rem at 50% 25%, #0f2a68, transparent) var(--night);
+  color: #fff;
+}
+
+.trip__map {
+  padding: 1.25rem 1.25rem 0;
+}
+
+.trip__map .map {
+  width: 78%;
+  margin-inline: auto;
+}
+
+.trip .map__label--faint {
+  display: none;
+}
+
+.trip .map__label--end {
+  font-size: 38px;
+}
+
+.trip__body {
+  padding: 1.25rem 1.5rem 1.4rem;
+}
+
+.trip__route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  font: 400 1.6rem/1.2 var(--display);
+  overflow-wrap: anywhere;
+}
+
+.trip__route svg {
+  flex: none;
+  width: 1.1rem;
+  color: var(--gold);
+}
+
+.trip dl {
+  margin-top: 0.9rem;
+  color: var(--sky-soft);
+}
+
+.trip dl > div {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  padding-block: 0.35rem 0.25rem;
+}
+
+.trip dd {
+  color: #fff;
+}
+
+.next {
+  margin-top: 2rem;
+}
+
+.next h2 {
+  font-size: 1.5rem;
+}
+
+.next ol {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  counter-reset: step;
+  color: var(--ink-soft);
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  counter-increment: step;
+}
+
+.next li::before {
+  content: counter(step);
+  color: var(--gold-ink);
+  font: 400 1.25rem/1.45 var(--display);
+}
+
+/* ---------- Ready to send ---------- */
+.ready h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+.ready h2:focus {
+  outline: none;
+}
+
+.ready > p {
+  max-width: 36em;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.ready pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem 1.1rem;
+  border: 1px solid var(--line-light);
+  border-radius: 1rem;
+  background: #fff;
+  font: 400 1.0625rem/1.6 var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .enquire__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enquire__side {
+    position: static;
+  }
+}
+
+@media (max-width: 759px) {
+  .choice__row--services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 519px) {
+  .form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form .actions .btn {
+    width: 100%;
+  }
+}
