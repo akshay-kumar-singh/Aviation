@@ -1,6 +1,8 @@
 // Generated from OurAirports open data (public domain, https://ourairports.com/data/).
 // Every dot is an airport, airstrip or helipad in India. No borders are drawn on purpose.
-export const MAP_VIEW = '16 6 688 740'
+// x, y, width, height. The wide view is used when Dubai is on the route.
+export const MAP_VIEW = [16, 6, 688, 740]
+export const MAP_VIEW_WIDE = [-420, -228, 1124, 1209]
 
 export const AIRFIELD_DOTS = {
   "large": "M84.1 345.5h0M120.9 328.1h0M123.4 377.1h0M126.3 427.8h0M130.9 430.4h0M134.6 346.6h0M148.6 520.5h0M149.2 511.4h0M150.4 402h0M150.6 440.4h0M161.1 412.8h0M170.3 55.3h0M170.9 112.3h0M172.9 581.1h0M188.1 607.1h0M190.1 136.3h0M192.7 175.3h0M194 337h0M194.3 234.4h0M197.6 626.6h0M207.9 651.2h0M216.8 138.2h0M219.9 693h0M222.7 629.2h0M223.9 191.1h0M229.5 322.8h0M235.9 200.5h0M238 575.1h0M254.8 474.2h0M261.4 635.9h0M269 377.7h0M280.4 564.2h0M294.9 580.2h0M309.6 491.7h0M311.6 236h0M357.1 268.7h0M371.9 455.7h0M425.3 398.7h0M483.4 238h0M486.1 338.6h0M558.6 252.3h0M585 614h0M612 286h0",
@@ -9,64 +11,102 @@ export const AIRFIELD_DOTS = {
   "heli": "M35.9 348.7h0M36.1 348.6h0M81.7 231.9h0M88.5 329.7h0M110.5 615h0M112.9 631.4h0M112.9 653.8h0M115.2 227.2h0M116 330.4h0M116.9 337h0M117.1 329.9h0M117.8 324.4h0M119.5 329.5h0M120.1 327.6h0M120.5 641.5h0M120.9 326.3h0M121.5 324.6h0M122.6 613h0M123.1 626.6h0M123.8 625.4h0M124.6 431.4h0M124.9 432.6h0M125.2 430.4h0M125.4 432.2h0M125.9 394.2h0M126 428.3h0M126.7 402.1h0M127 396.6h0M127.1 394.9h0M127.1 430.9h0M129 398.3h0M129.3 617.6h0M129.6 426.7h0M129.9 698.2h0M130.2 398.7h0M130.4 455.7h0M130.5 698h0M131.5 276.5h0M144.3 652.8h0M145.5 634.7h0M146.3 515h0M147.2 517.6h0M147.7 518.5h0M148 405.9h0M150.6 441.6h0M150.7 517.2h0M151.6 441.4h0M151.6 442.2h0M151.7 526.7h0M153.7 145.1h0M156 535.8h0M156.5 151h0M158.1 333.1h0M160.8 154.3h0M164.2 552.5h0M164.4 243h0M164.4 243.1h0M165 242.9h0M165.3 494.3h0M168.7 242.3h0M168.9 565.1h0M169.3 571.3h0M169.4 427.5h0M169.5 427.2h0M169.7 559.3h0M170.2 428.7h0M170.4 427.9h0M170.6 428.2h0M174.1 238.8h0M175.6 551.1h0M175.7 149.2h0M176.2 239.3h0M180.1 604.1h0M182 47.3h0M182.2 47.4h0M182.8 54.6h0M183.1 47.8h0M185.3 406.6h0M188.3 381.4h0M189.2 196.3h0M189.6 122.7h0M189.7 519.5h0M191.1 500.8h0M193.3 399.1h0M194.5 177.1h0M194.8 492.7h0M196.9 543.9h0M198 529.4h0M201.8 41.1h0M204.2 656.2h0M204.5 642.5h0M204.7 655.3h0M205 653.9h0M205.5 664.4h0M205.6 654.1h0M206 657h0M206 667.6h0M209.2 82h0M210.3 520.8h0M211 665.2h0M211 671.9h0M212.3 682.6h0M214.6 385.5h0M214.9 686.6h0M215.9 673.8h0M216.1 121.4h0M218.1 471.8h0M218.3 660.4h0M218.6 671.2h0M218.6 683.4h0M218.9 195.8h0M219 136.6h0M219.5 47h0M220.7 627.6h0M221.1 680.4h0M221.2 666.8h0M222 670.3h0M222.5 654.4h0M223.1 186.2h0M224.8 664.1h0M225.3 664.1h0M225.4 127.2h0M226 49.7h0M226.7 25.1h0M229.1 50h0M229.2 370.2h0M231.9 121.7h0M233.1 121.2h0M233.8 193.4h0M234.1 51.8h0M234.4 703h0M234.6 121.7h0M234.8 51h0M235.9 52.9h0M236 550.9h0M236.1 363.9h0M236.2 119.6h0M236.2 551h0M237 583.7h0M237 583.8h0M237.2 583.9h0M237.5 218.4h0M238.1 117.8h0M238.9 57.2h0M240.7 59.4h0M241.6 137.3h0M245.2 148.5h0M245.4 509.3h0M247.1 145.6h0M247.5 226.1h0M247.8 68.1h0M248 53.3h0M251.1 116.5h0M252.1 70.9h0M254.5 55.8h0M254.9 115h0M255.2 140.5h0M256.4 471.6h0M256.9 58.6h0M257.3 413.4h0M257.5 413.4h0M258 111.2h0M258.5 105.8h0M259.3 107.8h0M259.6 75.2h0M260.4 102.6h0M264.7 670.9h0M265.9 503.3h0M267.6 85.7h0M270.8 444.3h0M271.1 673h0M283.9 627.4h0M285.6 611.1h0M286.7 605.9h0M286.8 410.7h0M287 607h0M287.3 635.3h0M287.4 634.2h0M288.8 156.3h0M289.3 209.1h0M290.5 400.6h0M290.5 569.1h0M291.3 544.2h0M291.7 517.1h0M291.9 565.6h0M292.1 356.5h0M292.3 517.5h0M293.3 548.2h0M295.4 563.1h0M295.6 579.5h0M296.1 585.1h0M296.7 585.7h0M297.4 573.6h0M297.7 578.2h0M299.4 414.6h0M301 497.6h0M303.1 491.4h0M305.6 498.9h0M328 373.8h0M332.9 294.9h0M333 249.6h0M333.8 267.8h0M336.2 481.4h0M342 486.8h0M342.7 480.5h0M343.9 479.4h0M344 486.4h0M356.6 436.6h0M360 271.3h0M366.5 457.5h0M367.6 461.5h0M369 234.4h0M369.2 460.5h0M370.4 236.7h0M373.3 257.2h0M375.6 443.3h0M381.2 448.2h0M385.1 436.6h0M404.4 421.7h0M424.5 393h0M426.1 409.7h0M427.8 376.9h0M427.8 377h0M430.5 380.8h0M430.6 380.9h0M435.2 333.5h0M444.5 397h0M444.9 398.5h0M445.8 397.8h0M447.9 310.4h0M450 367.6h0M451.5 384.5h0M451.6 385.3h0M453.1 242.3h0M453.1 369h0M464.3 364.3h0M465.5 264.6h0M477.3 354.3h0M481.1 222.5h0M482.2 228.5h0M483.2 226.1h0M486.2 235.6h0M489.6 222.3h0M489.9 226.1h0M490 221.1h0M491.4 225.2h0M496 329.4h0M507.9 234.4h0M554.6 318.1h0M556 315.9h0M561.3 211.9h0M561.4 329.3h0M564.2 266.5h0M565.4 215.3h0M565.5 266.4h0M571.6 304.7h0M575.8 312.2h0M576.8 308.2h0M579.7 307.6h0M580.5 639.9h0M583.2 352.8h0M583.3 311.7h0M583.7 303.8h0M584.4 617.3h0M585.2 311.4h0M585.2 312.1h0M585.6 293h0M585.6 320.1h0M585.7 613.1h0M585.8 333.3h0M585.9 331.4h0M588 321.8h0M588.9 582.2h0M590.4 592.3h0M590.8 312.7h0M590.9 604.1h0M591 342.8h0M591.3 573.6h0M591.7 609h0M591.8 573.1h0M592 306.3h0M592.3 693.5h0M594.2 697.5h0M599.2 318.3h0M600 705.1h0M603.9 703.3h0M603.9 704.4h0M604 704.1h0M606.9 296.8h0M607.4 227.2h0M613.1 284.8h0M617 263.4h0M628.2 231.2h0M636.5 197.1h0M637 176.7h0M637.5 199.8h0M637.9 189h0M639 191.5h0M643 216.4h0M644.9 220.8h0M648.3 225.1h0M656.9 201.3h0M657.2 213.1h0M660.6 209.9h0M663.2 222.5h0M665.5 217.7h0M668.7 208h0"
 }
 
-// Cities offered in the route planner. x/y are positions on the map above.
+// Places offered in the route planner. x/y are positions on the map above.
+// `gate`: no runway there, so a jet can only go as far as this airport and a helicopter does the rest.
+// `also`: other words that find the place when searching.
 export const CITIES = [
-  {"code": "AGR", "name": "Agra", "lat": 27.158, "lon": 77.961, "x": 243.9, "y": 226.1},
-  {"code": "AMD", "name": "Ahmedabad", "lat": 23.0772, "lon": 72.6347, "x": 120.9, "y": 328.1},
-  {"code": "ATQ", "name": "Amritsar", "lat": 31.7096, "lon": 74.7973, "x": 170.9, "y": 112.3},
-  {"code": "AYJ", "name": "Ayodhya", "lat": 26.7477, "lon": 82.1637, "x": 341.0, "y": 236.3},
-  {"code": "IXB", "name": "Bagdogra (Siliguri)", "lat": 26.6812, "lon": 88.3286, "x": 483.4, "y": 238.0},
-  {"code": "BLR", "name": "Bengaluru", "lat": 13.1979, "lon": 77.7063, "x": 238.0, "y": 575.1},
-  {"code": "BHO", "name": "Bhopal", "lat": 23.2875, "lon": 77.3374, "x": 229.5, "y": 322.8},
-  {"code": "BBI", "name": "Bhubaneswar", "lat": 20.251, "lon": 85.8147, "x": 425.3, "y": 398.7},
-  {"code": "BHJ", "name": "Bhuj", "lat": 23.2878, "lon": 69.6702, "x": 52.4, "y": 322.8},
-  {"code": "IXC", "name": "Chandigarh", "lat": 30.6735, "lon": 76.7885, "x": 216.8, "y": 138.2},
-  {"code": "MAA", "name": "Chennai", "lat": 12.99, "lon": 80.1693, "x": 294.9, "y": 580.2},
-  {"code": "CJB", "name": "Coimbatore", "lat": 11.03, "lon": 77.0434, "x": 222.7, "y": 629.2},
-  {"code": "DED", "name": "Dehradun", "lat": 30.1892, "lon": 78.1767, "x": 248.9, "y": 150.3},
-  {"code": "DEL", "name": "Delhi", "lat": 28.5556, "lon": 77.0952, "x": 223.9, "y": 191.1},
-  {"code": "DHM", "name": "Dharamshala", "lat": 32.1649, "lon": 76.263, "x": 204.7, "y": 100.9},
-  {"code": "DIB", "name": "Dibrugarh", "lat": 27.4839, "lon": 95.0169, "x": 637.9, "y": 217.9},
-  {"code": "GAY", "name": "Gaya", "lat": 24.7443, "lon": 84.9512, "x": 405.4, "y": 286.4},
-  {"code": "GOI", "name": "Goa", "lat": 15.3801, "lon": 73.8333, "x": 148.6, "y": 520.5},
-  {"code": "GAU", "name": "Guwahati", "lat": 26.1067, "lon": 91.5852, "x": 558.6, "y": 252.3},
-  {"code": "GWL", "name": "Gwalior", "lat": 26.2933, "lon": 78.2278, "x": 250.1, "y": 247.7},
-  {"code": "HYD", "name": "Hyderabad", "lat": 17.2313, "lon": 78.4299, "x": 254.8, "y": 474.2},
-  {"code": "IMF", "name": "Imphal", "lat": 24.76, "lon": 93.8967, "x": 612.0, "y": 286.0},
-  {"code": "IDR", "name": "Indore", "lat": 22.7214, "lon": 75.8005, "x": 194.0, "y": 337.0},
-  {"code": "JLR", "name": "Jabalpur", "lat": 23.1778, "lon": 80.052, "x": 292.2, "y": 325.6},
-  {"code": "JAI", "name": "Jaipur", "lat": 26.8242, "lon": 75.8122, "x": 194.3, "y": 234.4},
-  {"code": "JSA", "name": "Jaisalmer", "lat": 26.8887, "lon": 70.865, "x": 80.0, "y": 232.8},
-  {"code": "IXJ", "name": "Jammu", "lat": 32.6888, "lon": 74.8382, "x": 171.8, "y": 87.8},
-  {"code": "JGA", "name": "Jamnagar", "lat": 22.4655, "lon": 70.0126, "x": 60.3, "y": 343.4},
-  {"code": "JDH", "name": "Jodhpur", "lat": 26.2511, "lon": 73.0489, "x": 130.5, "y": 248.7},
-  {"code": "HJR", "name": "Khajuraho", "lat": 24.8172, "lon": 79.9186, "x": 289.1, "y": 284.6},
-  {"code": "COK", "name": "Kochi", "lat": 10.151, "lon": 76.4008, "x": 207.9, "y": 651.2},
-  {"code": "CCU", "name": "Kolkata", "lat": 22.654, "lon": 88.4476, "x": 486.1, "y": 338.6},
-  {"code": "CCJ", "name": "Kozhikode", "lat": 11.136, "lon": 75.9552, "x": 197.6, "y": 626.6},
-  {"code": "IXL", "name": "Leh", "lat": 34.1359, "lon": 77.5465, "x": 234.4, "y": 51.6},
-  {"code": "LKO", "name": "Lucknow", "lat": 26.7606, "lon": 80.8893, "x": 311.6, "y": 236.0},
-  {"code": "IXM", "name": "Madurai", "lat": 9.8345, "lon": 78.0934, "x": 247.0, "y": 659.1},
-  {"code": "IXE", "name": "Mangaluru", "lat": 12.9547, "lon": 74.8868, "x": 172.9, "y": 581.1},
-  {"code": "BOM", "name": "Mumbai", "lat": 19.0887, "lon": 72.8679, "x": 126.3, "y": 427.8},
-  {"code": "NAG", "name": "Nagpur", "lat": 21.0922, "lon": 79.0472, "x": 269.0, "y": 377.7},
-  {"code": "ISK", "name": "Nashik", "lat": 20.1191, "lon": 73.9129, "x": 150.4, "y": 402.0},
-  {"code": "PAT", "name": "Patna", "lat": 25.5913, "lon": 85.088, "x": 408.5, "y": 265.2},
-  {"code": "PNQ", "name": "Pune", "lat": 18.5821, "lon": 73.9197, "x": 150.6, "y": 440.4},
-  {"code": "RPR", "name": "Raipur", "lat": 21.1804, "lon": 81.7388, "x": 331.2, "y": 375.5},
-  {"code": "HSR", "name": "Rajkot", "lat": 22.3788, "lon": 71.0394, "x": 84.1, "y": 345.5},
-  {"code": "IXR", "name": "Ranchi", "lat": 23.3143, "lon": 85.3217, "x": 413.9, "y": 322.1},
-  {"code": "SHL", "name": "Shillong", "lat": 25.7036, "lon": 91.9787, "x": 567.7, "y": 262.4},
-  {"code": "SLV", "name": "Shimla", "lat": 31.0818, "lon": 77.068, "x": 223.3, "y": 128.0},
-  {"code": "SAG", "name": "Shirdi", "lat": 19.6892, "lon": 74.3737, "x": 161.1, "y": 412.8},
-  {"code": "SXR", "name": "Srinagar", "lat": 33.9871, "lon": 74.7742, "x": 170.3, "y": 55.3},
-  {"code": "STV", "name": "Surat", "lat": 21.1155, "lon": 72.7433, "x": 123.4, "y": 377.1},
-  {"code": "TRV", "name": "Thiruvananthapuram", "lat": 8.4819, "lon": 76.92, "x": 219.9, "y": 693.0},
-  {"code": "TRZ", "name": "Tiruchirappalli", "lat": 10.7629, "lon": 78.7177, "x": 261.4, "y": 635.9},
-  {"code": "TIR", "name": "Tirupati", "lat": 13.632, "lon": 79.5399, "x": 280.4, "y": 564.2},
-  {"code": "UDR", "name": "Udaipur", "lat": 24.6177, "lon": 73.8961, "x": 150.0, "y": 289.6},
-  {"code": "BDQ", "name": "Vadodara", "lat": 22.3362, "lon": 73.2263, "x": 134.6, "y": 346.6},
-  {"code": "VNS", "name": "Varanasi", "lat": 25.4522, "lon": 82.8625, "x": 357.1, "y": 268.7},
-  {"code": "VGA", "name": "Vijayawada", "lat": 16.53, "lon": 80.8049, "x": 309.6, "y": 491.7},
-  {"code": "VTZ", "name": "Visakhapatnam", "lat": 17.9715, "lon": 83.5036, "x": 371.9, "y": 455.7},
+  {"code": "AGR", "name": "Agra", "lat": 27.158, "lon": 77.961, "x": 243.9, "y": 226.1, "hi": "आगरा"},
+  {"code": "AMD", "name": "Ahmedabad", "lat": 23.0772, "lon": 72.6347, "x": 120.9, "y": 328.1, "hi": "अहमदाबाद"},
+  {"code": "ATQ", "name": "Amritsar", "lat": 31.7096, "lon": 74.7973, "x": 170.9, "y": 112.3, "hi": "अमृतसर"},
+  {"code": "AYJ", "name": "Ayodhya", "lat": 26.7477, "lon": 82.1637, "x": 341.0, "y": 236.3, "hi": "अयोध्या"},
+  {"code": "BADRINATH", "name": "Badrinath", "lat": 30.7433, "lon": 79.4938, "x": 279.3, "y": 136.4, "hi": "बद्रीनाथ", "gate": "DED", "also": "Char Dham चार धाम चारधाम Chardham"},
+  {"code": "IXB", "name": "Bagdogra (Siliguri)", "lat": 26.6812, "lon": 88.3286, "x": 483.4, "y": 238.0, "hi": "बागडोगरा (सिलीगुड़ी)"},
+  {"code": "BLR", "name": "Bengaluru", "lat": 13.1979, "lon": 77.7063, "x": 238.0, "y": 575.1, "hi": "बेंगलुरु"},
+  {"code": "BHO", "name": "Bhopal", "lat": 23.2875, "lon": 77.3374, "x": 229.5, "y": 322.8, "hi": "भोपाल"},
+  {"code": "BBI", "name": "Bhubaneswar", "lat": 20.251, "lon": 85.8147, "x": 425.3, "y": 398.7, "hi": "भुवनेश्वर"},
+  {"code": "BHJ", "name": "Bhuj", "lat": 23.2878, "lon": 69.6702, "x": 52.4, "y": 322.8, "hi": "भुज"},
+  {"code": "IXC", "name": "Chandigarh", "lat": 30.6735, "lon": 76.7885, "x": 216.8, "y": 138.2, "hi": "चंडीगढ़"},
+  {"code": "MAA", "name": "Chennai", "lat": 12.99, "lon": 80.1693, "x": 294.9, "y": 580.2, "hi": "चेन्नई"},
+  {"code": "CJB", "name": "Coimbatore", "lat": 11.03, "lon": 77.0434, "x": 222.7, "y": 629.2, "hi": "कोयंबटूर"},
+  {"code": "DED", "name": "Dehradun", "lat": 30.1892, "lon": 78.1767, "x": 248.9, "y": 150.3, "hi": "देहरादून"},
+  {"code": "DEL", "name": "Delhi", "lat": 28.5556, "lon": 77.0952, "x": 223.9, "y": 191.1, "hi": "दिल्ली"},
+  {"code": "DHM", "name": "Dharamshala", "lat": 32.1649, "lon": 76.263, "x": 204.7, "y": 100.9, "hi": "धर्मशाला"},
+  {"code": "DIB", "name": "Dibrugarh", "lat": 27.4839, "lon": 95.0169, "x": 637.9, "y": 217.9, "hi": "डिब्रूगढ़"},
+  {"code": "DXB", "name": "Dubai (UAE)", "lat": 25.2498, "lon": 55.371, "x": -277.8, "y": 273.8, "hi": "दुबई (यूएई)", "abroad": true},
+  {"code": "GANGOTRI", "name": "Gangotri", "lat": 30.9947, "lon": 78.9398, "x": 266.5, "y": 130.1, "hi": "गंगोत्री", "gate": "DED", "also": "Char Dham चार धाम चारधाम Chardham"},
+  {"code": "GAY", "name": "Gaya", "lat": 24.7443, "lon": 84.9512, "x": 405.4, "y": 286.4, "hi": "गया"},
+  {"code": "GOI", "name": "Goa", "lat": 15.3801, "lon": 73.8333, "x": 148.6, "y": 520.5, "hi": "गोवा"},
+  {"code": "GAU", "name": "Guwahati", "lat": 26.1067, "lon": 91.5852, "x": 558.6, "y": 252.3, "hi": "गुवाहाटी"},
+  {"code": "GWL", "name": "Gwalior", "lat": 26.2933, "lon": 78.2278, "x": 250.1, "y": 247.7, "hi": "ग्वालियर"},
+  {"code": "HYD", "name": "Hyderabad", "lat": 17.2313, "lon": 78.4299, "x": 254.8, "y": 474.2, "hi": "हैदराबाद"},
+  {"code": "IMF", "name": "Imphal", "lat": 24.76, "lon": 93.8967, "x": 612.0, "y": 286.0, "hi": "इंफाल"},
+  {"code": "IDR", "name": "Indore", "lat": 22.7214, "lon": 75.8005, "x": 194.0, "y": 337.0, "hi": "इंदौर"},
+  {"code": "JLR", "name": "Jabalpur", "lat": 23.1778, "lon": 80.052, "x": 292.2, "y": 325.6, "hi": "जबलपुर"},
+  {"code": "JAI", "name": "Jaipur", "lat": 26.8242, "lon": 75.8122, "x": 194.3, "y": 234.4, "hi": "जयपुर"},
+  {"code": "JSA", "name": "Jaisalmer", "lat": 26.8887, "lon": 70.865, "x": 80.0, "y": 232.8, "hi": "जैसलमेर"},
+  {"code": "IXJ", "name": "Jammu", "lat": 32.6888, "lon": 74.8382, "x": 171.8, "y": 87.8, "hi": "जम्मू"},
+  {"code": "JGA", "name": "Jamnagar", "lat": 22.4655, "lon": 70.0126, "x": 60.3, "y": 343.4, "hi": "जामनगर"},
+  {"code": "JDH", "name": "Jodhpur", "lat": 26.2511, "lon": 73.0489, "x": 130.5, "y": 248.7, "hi": "जोधपुर"},
+  {"code": "KTM", "name": "Kathmandu (Nepal)", "lat": 27.6966, "lon": 85.3591, "x": 414.8, "y": 212.6, "hi": "काठमांडू (नेपाल)", "abroad": true},
+  {"code": "KATRA", "name": "Katra (Vaishno Devi)", "lat": 32.9917, "lon": 74.932, "x": 174.0, "y": 80.2, "hi": "कटरा (वैष्णो देवी)", "gate": "IXJ", "also": "Mata मंदिर temple"},
+  {"code": "KEDARNATH", "name": "Kedarnath", "lat": 30.7346, "lon": 79.0669, "x": 269.5, "y": 136.6, "hi": "केदारनाथ", "gate": "DED", "also": "Char Dham चार धाम चारधाम Chardham"},
+  {"code": "HJR", "name": "Khajuraho", "lat": 24.8172, "lon": 79.9186, "x": 289.1, "y": 284.6, "hi": "खजुराहो"},
+  {"code": "COK", "name": "Kochi", "lat": 10.151, "lon": 76.4008, "x": 207.9, "y": 651.2, "hi": "कोच्चि"},
+  {"code": "CCU", "name": "Kolkata", "lat": 22.654, "lon": 88.4476, "x": 486.1, "y": 338.6, "hi": "कोलकाता"},
+  {"code": "CCJ", "name": "Kozhikode", "lat": 11.136, "lon": 75.9552, "x": 197.6, "y": 626.6, "hi": "कोझिकोड"},
+  {"code": "IXL", "name": "Leh", "lat": 34.1359, "lon": 77.5465, "x": 234.4, "y": 51.6, "hi": "लेह"},
+  {"code": "LKO", "name": "Lucknow", "lat": 26.7606, "lon": 80.8893, "x": 311.6, "y": 236.0, "hi": "लखनऊ"},
+  {"code": "IXM", "name": "Madurai", "lat": 9.8345, "lon": 78.0934, "x": 247.0, "y": 659.1, "hi": "मदुरै"},
+  {"code": "IXE", "name": "Mangaluru", "lat": 12.9547, "lon": 74.8868, "x": 172.9, "y": 581.1, "hi": "मंगलुरु"},
+  {"code": "BOM", "name": "Mumbai", "lat": 19.0887, "lon": 72.8679, "x": 126.3, "y": 427.8, "hi": "मुंबई"},
+  {"code": "NAG", "name": "Nagpur", "lat": 21.0922, "lon": 79.0472, "x": 269.0, "y": 377.7, "hi": "नागपुर"},
+  {"code": "ISK", "name": "Nashik", "lat": 20.1191, "lon": 73.9129, "x": 150.4, "y": 402.0, "hi": "नासिक"},
+  {"code": "PAT", "name": "Patna", "lat": 25.5913, "lon": 85.088, "x": 408.5, "y": 265.2, "hi": "पटना"},
+  {"code": "IXZ", "name": "Port Blair (Andaman & Nicobar)", "lat": 11.6402, "lon": 92.729, "x": 585.0, "y": 614.0, "hi": "पोर्ट ब्लेयर (अंडमान और निकोबार)", "also": "Sri Vijaya Puram श्री विजयपुरम द्वीप islands"},
+  {"code": "PNQ", "name": "Pune", "lat": 18.5821, "lon": 73.9197, "x": 150.6, "y": 440.4, "hi": "पुणे"},
+  {"code": "RPR", "name": "Raipur", "lat": 21.1804, "lon": 81.7388, "x": 331.2, "y": 375.5, "hi": "रायपुर"},
+  {"code": "HSR", "name": "Rajkot", "lat": 22.3788, "lon": 71.0394, "x": 84.1, "y": 345.5, "hi": "राजकोट"},
+  {"code": "IXR", "name": "Ranchi", "lat": 23.3143, "lon": 85.3217, "x": 413.9, "y": 322.1, "hi": "रांची"},
+  {"code": "SHL", "name": "Shillong", "lat": 25.7036, "lon": 91.9787, "x": 567.7, "y": 262.4, "hi": "शिलांग"},
+  {"code": "SLV", "name": "Shimla", "lat": 31.0818, "lon": 77.068, "x": 223.3, "y": 128.0, "hi": "शिमला"},
+  {"code": "SAG", "name": "Shirdi", "lat": 19.6892, "lon": 74.3737, "x": 161.1, "y": 412.8, "hi": "शिरडी"},
+  {"code": "SXR", "name": "Srinagar", "lat": 33.9871, "lon": 74.7742, "x": 170.3, "y": 55.3, "hi": "श्रीनगर"},
+  {"code": "STV", "name": "Surat", "lat": 21.1155, "lon": 72.7433, "x": 123.4, "y": 377.1, "hi": "सूरत"},
+  {"code": "TRV", "name": "Thiruvananthapuram", "lat": 8.4819, "lon": 76.92, "x": 219.9, "y": 693.0, "hi": "तिरुवनंतपुरम"},
+  {"code": "TRZ", "name": "Tiruchirappalli", "lat": 10.7629, "lon": 78.7177, "x": 261.4, "y": 635.9, "hi": "तिरुचिरापल्ली"},
+  {"code": "TIR", "name": "Tirupati", "lat": 13.632, "lon": 79.5399, "x": 280.4, "y": 564.2, "hi": "तिरुपति"},
+  {"code": "UDR", "name": "Udaipur", "lat": 24.6177, "lon": 73.8961, "x": 150.0, "y": 289.6, "hi": "उदयपुर"},
+  {"code": "BDQ", "name": "Vadodara", "lat": 22.3362, "lon": 73.2263, "x": 134.6, "y": 346.6, "hi": "वडोदरा"},
+  {"code": "VNS", "name": "Varanasi", "lat": 25.4522, "lon": 82.8625, "x": 357.1, "y": 268.7, "hi": "वाराणसी"},
+  {"code": "VGA", "name": "Vijayawada", "lat": 16.53, "lon": 80.8049, "x": 309.6, "y": 491.7, "hi": "विजयवाड़ा"},
+  {"code": "VTZ", "name": "Visakhapatnam", "lat": 17.9715, "lon": 83.5036, "x": 371.9, "y": 455.7, "hi": "विशाखापत्तनम"},
+  {"code": "YAMUNOTRI", "name": "Yamunotri", "lat": 31.014, "lon": 78.46, "x": 255.5, "y": 129.7, "hi": "यमुनोत्री", "gate": "DED", "also": "Char Dham चार धाम चारधाम Chardham"},
 ]
+
+export const cityName = (city, lang) => (lang === 'hi' ? city.hi : city.name)
+export const byCode = (code) => CITIES.find((city) => city.code === code)
+
+const collator = new Intl.Collator('hi')
+const SORTED = { en: CITIES, hi: [...CITIES].sort((a, b) => collator.compare(a.hi, b.hi)) }
+
+// Finds places in either language. Names that start with the text come first, then those with a later word that does.
+export function searchCities(text, lang) {
+  const query = text.trim().toLowerCase()
+  const cities = SORTED[lang]
+  if (!query) return cities
+  const names = (city) => [city.name, city.hi].map((name) => name.toLowerCase())
+  const starts = cities.filter((city) => names(city).some((name) => name.startsWith(query)))
+  const others = cities.filter((city) => {
+    const words = `${names(city).join(' ')} ${(city.also ?? '').toLowerCase()}`
+    return !starts.includes(city) && (city.code.toLowerCase() === query || ` ${words.replaceAll('(', '')}`.includes(` ${query}`))
+  })
+  return [...starts, ...others]
+}
+
+// The listed place a visitor typed or picked, in either language, with or without the part in brackets.
+export function findCity(text) {
+  const plain = (name) => name.toLowerCase().replace(/ \(.*/, '')
+  const name = text.trim().toLowerCase()
+  if (!name) return undefined
+  return CITIES.find((city) => [city.name, city.hi].some((option) => option.toLowerCase() === name || plain(option) === name))
+}

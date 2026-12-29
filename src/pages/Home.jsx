@@ -5,20 +5,17 @@ import CabinWindow from '../components/CabinWindow.jsx'
 import Closing from '../components/Closing.jsx'
 import Picture, { srcSet } from '../components/Picture.jsx'
 import RoutePlanner from '../components/RoutePlanner.jsx'
-import { SERVICES } from '../data/services.js'
+import { getServices } from '../data/services.js'
+import { useLang } from '../i18n/index.js'
 import { prefersLessMotion, useInView } from '../lib/useInView.js'
 
 // Portrait and narrow screens stack the hero: words first, then a tighter crop of the scene
 const STACKED = '(max-width: 899px), (max-aspect-ratio: 11/10)'
 
-const REASONS = [
-  [ShieldCheck, 'Safety & Reliability', 'If the weather, the airfield or the aircraft isn’t right, we say so and plan again. The schedule comes second.'],
-  [Crown, 'Premium Experience', 'Your own cabin and your own timings, with the small things settled before you step on board.'],
-  [Handshake, 'Professional Service', 'Clear quotes, straight answers, and people who pick up the phone when plans change.'],
-  [Globe, 'Pan-India Support', 'From metro airports to small airstrips and helipads, we get you close to where you need to be.'],
-]
+const REASON_ICONS = [ShieldCheck, Crown, Handshake, Globe]
 
 function Hero() {
+  const { t, link } = useLang()
   return (
     <section className="hero">
       <div className="hero__scene">
@@ -27,7 +24,7 @@ function Hero() {
           widths={[1500, 2398]}
           ratio={2398 / 1828}
           sizes="132vh"
-          alt="A traveller walks towards a private jet at sunset while a helicopter passes overhead"
+          alt={t.hero.alt}
           fetchPriority="high"
         >
           <source media={STACKED} type="image/avif" srcSet={srcSet('hero-tall', [780, 1190], 'avif')} sizes="100vw" />
@@ -36,16 +33,16 @@ function Hero() {
       </div>
       <div className="wrap hero__copy">
         <h1>
-          Time is <br />
-          your greatest <em>luxury.</em>
+          {t.hero.lines[0]} <br />
+          {t.hero.lines[1]} <em>{t.hero.accent}</em>
         </h1>
         <svg className="hero__swoosh" viewBox="0 0 540 44" aria-hidden="true">
           <path d="M0 42C120 -6 330 -8 540 34C330 4 130 8 0 42Z" />
         </svg>
-        <p className="lede">Premium private jet and helicopter charter services across India.</p>
+        <p className="lede">{t.hero.lede}</p>
         <div className="actions">
-          <Link to="/#services" className="btn btn--gold">Explore our charter services <ArrowRight aria-hidden="true" /></Link>
-          <Link to="/enquire" className="btn btn--line">Get in touch</Link>
+          <Link to={link('/#services')} className="btn btn--gold">{t.hero.explore} <ArrowRight aria-hidden="true" /></Link>
+          <Link to={link('/enquire')} className="btn btn--line">{t.nav.touch}</Link>
         </div>
       </div>
     </section>
@@ -53,6 +50,7 @@ function Hero() {
 }
 
 function Services() {
+  const { lang, t, link } = useLang()
   const [ref, seen] = useInView(0.3)
   const [armed, setArmed] = useState(false)
 
@@ -65,13 +63,13 @@ function Services() {
     <section className="services" id="services" aria-labelledby="services-title">
       <div className="wrap">
         <div className="services__head">
-          <h2 id="services-title">Our charter services</h2>
-          <p className="lede">Four ways to travel with us. Choose a window to look closer.</p>
+          <h2 id="services-title">{t.services.title}</h2>
+          <p className="lede">{t.services.lede}</p>
         </div>
         <ul className="services__row" ref={ref}>
-          {SERVICES.map((service, index) => (
-            <li key={service.slug} style={{ '--i': index }}>
-              <Link to={`/services/${service.slug}`} className="service-link" viewTransition>
+          {getServices(lang).map((service, index) => (
+            <li key={service.slug} style={{ '--i': index % 4 }}>
+              <Link to={link(`/services/${service.slug}`)} className="service-link" viewTransition>
                 <CabinWindow service={service} shade={armed && !seen ? 'closed' : 'open'} sizes="(min-width: 760px) 23vw, 36vw" />
                 <span className="service-link__text">
                   <strong>{service.name}</strong>
@@ -87,21 +85,25 @@ function Services() {
 }
 
 function Why() {
+  const { t } = useLang()
   return (
     <section className="why" id="why" aria-labelledby="why-title">
       <div className="wrap">
         <div className="why__head">
-          <h2 id="why-title">Why choose Vayusetu Aviation?</h2>
-          <p className="voice">Fly in comfort. Travel in style.</p>
+          <h2 id="why-title">{t.why.title}</h2>
+          <p className="voice">{t.why.voice}</p>
         </div>
         <ul className="why__row">
-          {REASONS.map(([Icon, title, text]) => (
-            <li key={title}>
-              <Icon aria-hidden="true" strokeWidth={1.25} />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
+          {t.why.reasons.map(([title, text], index) => {
+            const Icon = REASON_ICONS[index]
+            return (
+              <li key={index}>
+                <Icon aria-hidden="true" strokeWidth={1.25} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

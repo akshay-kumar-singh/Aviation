@@ -1,6 +1,6 @@
 # Vayusetu Aviation website
 
-A React site built with Vite. It has a home page, four service pages and an enquiry form. This is the front end only: booking, login and payments depend on the client's answers.
+A React site built with Vite. It has a home page, eight service pages and an enquiry form, in English and Hindi. This is the front end only: booking, login and payments depend on the client's answers.
 
 ## Run it
 
@@ -30,22 +30,28 @@ The address is needed for the picture that WhatsApp shows with the link. Netlify
 | What | Where |
 | --- | --- |
 | Email, phone, WhatsApp | `src/data/site.js` |
-| All service text | `src/data/services.js` |
-| Home page text | `src/pages/Home.jsx`, plus `RoutePlanner.jsx` and `Closing.jsx` in `src/components` |
-| Page titles and search descriptions | `src/data/pages.js` |
+| Service text | `src/data/services.js` (English) and `src/data/services.hi.js` (Hindi) |
+| All other text, page titles and search descriptions | `src/i18n/en.js` and `src/i18n/hi.js` |
+| Places in the From and To lists | `CITIES` in `src/data/airfields.js` |
 | Speeds behind the flying times | `src/lib/route.js` |
 | Colours | top of `src/styles/base.css` |
 | Questions for the client | `client-questions/questions.html`, then print it to PDF from Chrome |
 
 Phone and WhatsApp are empty for now, so their links and buttons are hidden. They appear once you fill them in.
 
+## Languages
+
+English is the default, at the plain address. Hindi is the same site under `/hi`, for example `/hi/enquire`. The EN / हिं switch in the header opens the same page in the other language and keeps what was typed in the form. When you change a text, change it in both files.
+
 ## Good to know
 
 - The enquiry form opens the visitor's own email app with the request filled in, addressed to the email in `site.js`. The site stores nothing.
-- The service text is a draft that the client has not approved.
+- The service text, in both languages, is a draft that the client has not approved.
+- The enquiry email is written in the language the visitor is using.
 - Flying times are estimates from straight-line distance and average speeds.
-- The pictures are cut from the client's posters, with the lettering removed.
-- The map shows airports, airstrips and helipads as dots and draws no borders on purpose.
+- The pictures are cut from the client's posters, with the lettering removed. The air ambulance, pilgrimage, wedding and election pictures are built from the same artwork with drawn additions.
+- Places without a runway, such as Kedarnath, have a `gate` airport. Long trips there are timed as a jet to that airport and then a helicopter.
+- The map shows airports, airstrips and helipads as dots, plus Kathmandu and Dubai, and draws no borders on purpose.
 
 ## Credits
 

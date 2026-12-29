@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router'
 import { routes } from './App.jsx'
 
-export { PAGES, pageMeta } from './data/pages.js'
+export { NOT_FOUND, PAGES, pageMeta } from './data/pages.js'
 
 export async function render(path) {
   const handler = createStaticHandler(routes)

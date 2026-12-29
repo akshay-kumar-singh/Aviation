@@ -160,6 +160,15 @@
   outline-offset: 3px;
 }
 
+.choice__alert {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem 0.65rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.75rem;
+  background: #fff6df;
+  line-height: 1.45;
+}
+
 .form__note {
   margin-top: -0.75rem;
   color: var(--ink-soft);
@@ -188,7 +197,7 @@
 }
 
 .trip .map__label--end {
-  font-size: 38px;
+  font-size: calc(38px * var(--map-scale, 1));
 }
 
 .trip__body {

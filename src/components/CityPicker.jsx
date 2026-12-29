@@ -1,23 +1,14 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { CITIES } from '../data/airfields.js'
+import { cityName, searchCities } from '../data/airfields.js'
+import { useLang } from '../i18n/index.js'
 
 const LIST_HEIGHT = 304
 const GAP = 16
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-// Cities whose name starts with the text come first, then those with a later word that does.
-function search(text) {
-  const query = text.trim().toLowerCase()
-  if (!query) return CITIES
-  const starts = CITIES.filter((city) => city.name.toLowerCase().startsWith(query))
-  const others = CITIES.filter(
-    (city) => !starts.includes(city) && (city.code.toLowerCase() === query || city.name.toLowerCase().split(/[\s(]+/).some((word) => word.startsWith(query))),
-  )
-  return [...starts, ...others]
-}
-
 // A text box with a list of cities. With `anyPlace`, the visitor can also keep a place that isn't on the list.
 export default function CityPicker({ value, onChange, anyPlace = false, ...inputProps }) {
+  const { lang, t } = useLang()
   const listId = useId()
   const input = useRef(null)
   const list = useRef(null)
@@ -26,13 +17,13 @@ export default function CityPicker({ value, onChange, anyPlace = false, ...input
   const [active, setActive] = useState(-1)
   const [room, setRoom] = useState({ above: false, height: LIST_HEIGHT })
 
-  const matches = search(typed ?? '')
+  const matches = searchCities(typed ?? '', lang)
   const showList = open && (matches.length > 0 || !anyPlace)
 
   const show = () => {
     if (open) return
     setTyped(null)
-    setActive(CITIES.findIndex((city) => city.name === value))
+    setActive(searchCities('', lang).findIndex((city) => cityName(city, lang) === value))
     setOpen(true)
   }
 
@@ -42,7 +33,7 @@ export default function CityPicker({ value, onChange, anyPlace = false, ...input
   }
 
   const choose = (city) => {
-    onChange(city.name, city)
+    onChange(cityName(city, lang), city)
     close()
   }
 
@@ -124,24 +115,24 @@ export default function CityPicker({ value, onChange, anyPlace = false, ...input
         // Keeps the text box focused while the list is clicked or scrolled.
         <div className="city__panel" data-above={room.above} onMouseDown={(event) => event.preventDefault()}>
           {matches.length ? (
-            <ul ref={list} id={listId} role="listbox" aria-label="Cities" style={{ maxHeight: room.height }}>
+            <ul ref={list} id={listId} role="listbox" aria-label={t.city.list} style={{ maxHeight: room.height }}>
               {matches.map((city, index) => (
                 <li
                   key={city.code}
                   id={`${listId}-${city.code}`}
                   role="option"
-                  aria-selected={city.name === value}
+                  aria-selected={cityName(city, lang) === value}
                   data-active={index === active}
                   onMouseMove={() => index !== active && setActive(index)}
                   onClick={() => choose(city)}
                 >
-                  <span>{city.name}</span>
-                  <small aria-hidden="true">{city.code}</small>
+                  <span>{cityName(city, lang)}</span>
+                  <small aria-hidden="true">{city.gate ? t.city.helipad : city.code}</small>
                 </li>
               ))}
             </ul>
           ) : (
-            <p role="status">No match. Try a bigger city nearby.</p>
+            <p role="status">{t.city.none}</p>
           )}
         </div>
       )}

@@ -1,3 +1,5 @@
+import { byCode } from '../data/airfields.js'
+
 const EARTH_KM = 6371
 const rad = (deg) => (deg * Math.PI) / 180
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
@@ -22,27 +24,38 @@ export function flightMinutes(km, kind) {
   return Math.max(10, Math.round(((km / kmh) * 60 + climbAndLandMin) / 5) * 5)
 }
 
-export function formatDuration(minutes) {
-  const h = Math.floor(minutes / 60)
-  const min = minutes % 60
-  return [h && `${h} h`, min && `${min} min`].filter(Boolean).join(' ')
-}
+// `t` is the text of the current language, from src/i18n.
+export const formatDuration = (minutes, t) => t.duration(Math.floor(minutes / 60), minutes % 60)
 
-export function clockAfter(minutes, startHour = 9) {
+export function clockAfter(minutes, t, startHour = 9) {
   const total = startHour * 60 + minutes
-  const h = Math.floor(total / 60)
-  return `${h % 12 || 12}:${String(total % 60).padStart(2, '0')} ${h % 24 < 12 ? 'am' : 'pm'}`
+  return t.clock(Math.floor(total / 60) % 24, String(total % 60).padStart(2, '0'))
 }
 
-// `minutes.helicopter` is null when the route is too long for one helicopter flight.
+// `best` is the way to fly, and `minutes` has a time for each way that is possible on this route.
 export function estimate(from, to) {
   const km = distanceKm(from, to)
+  const abroad = Boolean(from.abroad || to.abroad)
+  const helipadOnly = Boolean(from.gate || to.gate)
+  const inHelicopterRange = km <= AVERAGES.helicopter.maxKm && !abroad
+  const route = { km: Math.round(km), abroad, helipadOnly, changes: [] }
+
+  if (helipadOnly && !inHelicopterRange) {
+    // A jet between the nearest airports, and a helicopter to or from the places without a runway
+    const start = from.gate ? byCode(from.gate) : from
+    const end = to.gate ? byCode(to.gate) : to
+    let both = flightMinutes(distanceKm(start, end), 'jet')
+    if (from.gate) both += flightMinutes(distanceKm(from, start), 'helicopter')
+    if (to.gate) both += flightMinutes(distanceKm(end, to), 'helicopter')
+    return { ...route, best: 'both', changes: [from.gate && start, to.gate && end].filter(Boolean), minutes: { jet: null, helicopter: null, both } }
+  }
   return {
-    km: Math.round(km),
-    best: km < JET_MIN_KM ? 'helicopter' : 'jet',
+    ...route,
+    best: helipadOnly || (km < JET_MIN_KM && !abroad) ? 'helicopter' : 'jet',
     minutes: {
-      jet: flightMinutes(km, 'jet'),
-      helicopter: km <= AVERAGES.helicopter.maxKm ? flightMinutes(km, 'helicopter') : null,
+      jet: helipadOnly ? null : flightMinutes(km, 'jet'),
+      helicopter: inHelicopterRange ? flightMinutes(km, 'helicopter') : null,
+      both: null,
     },
   }
 }

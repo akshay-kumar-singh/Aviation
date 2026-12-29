@@ -4,6 +4,10 @@ const SCENES = {
   jet: { name: 'window-jet', widths: [420, 728] },
   helicopter: { name: 'window-helicopter', widths: [420, 696] },
   travel: { name: 'window-travel', widths: [420, 640] },
+  ambulance: { name: 'window-ambulance', widths: [420, 640] },
+  pilgrimage: { name: 'window-pilgrimage', widths: [420, 640] },
+  wedding: { name: 'window-wedding', widths: [420, 640] },
+  election: { name: 'window-election', widths: [420, 640] },
   event: { name: 'window-event', widths: [420, 608] },
 }
 

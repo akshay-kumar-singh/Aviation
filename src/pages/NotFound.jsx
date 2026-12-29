@@ -1,14 +1,16 @@
 import { Link } from 'react-router'
+import { useLang } from '../i18n/index.js'
 
 export default function NotFound() {
+  const { t, link } = useLang()
   return (
     <section className="not-found">
       <div className="wrap">
-        <h1>We can’t find that page</h1>
-        <p className="lede">The address may have changed. Start again from the home page, or tell us what you were looking for.</p>
+        <h1>{t.notFound.title}</h1>
+        <p className="lede">{t.notFound.lede}</p>
         <div className="actions">
-          <Link to="/" className="btn btn--gold">Go to the home page</Link>
-          <Link to="/enquire" className="btn btn--line">Get in touch</Link>
+          <Link to={link('/')} className="btn btn--gold">{t.notFound.home}</Link>
+          <Link to={link('/enquire')} className="btn btn--line">{t.nav.touch}</Link>
         </div>
       </div>
     </section>

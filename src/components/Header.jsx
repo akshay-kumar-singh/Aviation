@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
-import { SERVICES } from '../data/services.js'
+import { getServices } from '../data/services.js'
 import { SITE, telLink } from '../data/site.js'
+import { useLang } from '../i18n/index.js'
+import LangSwitch from './LangSwitch.jsx'
 import { imageUrl } from './Picture.jsx'
 
 const LINKS = [
-  ['/#services', 'Services'],
-  ['/#route', 'Plan a route'],
-  ['/#why', 'Why Vayusetu'],
+  ['/#services', 'services'],
+  ['/#route', 'route'],
+  ['/#why', 'why'],
 ]
 
 export default function Header() {
-  const { pathname, key } = useLocation()
+  const { key } = useLocation()
+  const { lang, path, t, link } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -39,36 +42,38 @@ export default function Header() {
   return (
     <header
       className="header"
-      data-solid={pathname !== '/' || scrolled || open}
+      data-solid={path !== '/' || scrolled || open}
       onBlur={(event) => open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
     >
       <div className="header__bar wrap">
-        <Link to="/" className="brand" aria-label="Vayusetu Aviation, home">
+        <Link to={link('/')} className="brand" aria-label={t.brandHome}>
           <img className="brand__mark" src={imageUrl('logo-mark.webp')} alt="" width="321" height="176" />
           <img className="brand__word" src={imageUrl('logo-word.webp')} alt="" width="597" height="132" />
         </Link>
 
-        <nav className="header__nav" aria-label="Main">
-          {LINKS.map(([to, label]) => (
-            <Link key={to} to={to}>{label}</Link>
+        <nav className="header__nav" aria-label={t.nav.main}>
+          {LINKS.map(([to, name]) => (
+            <Link key={to} to={link(to)}>{t.nav[name]}</Link>
           ))}
-          <Link to="/enquire" className="btn btn--line btn--small">Get in touch</Link>
+          <Link to={link('/enquire')} className="btn btn--line btn--small">{t.nav.touch}</Link>
         </nav>
+
+        <LangSwitch />
 
         <button className="header__toggle" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="sr-only">{open ? t.nav.close : t.nav.open}</span>
         </button>
       </div>
 
-      <nav id="menu" className="menu" aria-label="Menu" hidden={!open}>
+      <nav id="menu" className="menu" aria-label={t.nav.menu} hidden={!open}>
         <div className="wrap">
-          {SERVICES.map((service) => (
-            <Link key={service.slug} to={`/services/${service.slug}`} className="menu__service">{service.name}</Link>
+          {getServices(lang).map((service) => (
+            <Link key={service.slug} to={link(`/services/${service.slug}`)} className="menu__service">{service.name}</Link>
           ))}
-          <Link to="/#route" className="menu__link">Plan a route</Link>
-          <Link to="/#why" className="menu__link">Why Vayusetu</Link>
-          <Link to="/enquire" className="btn btn--gold">Get in touch today</Link>
+          <Link to={link('/#route')} className="menu__link">{t.nav.route}</Link>
+          <Link to={link('/#why')} className="menu__link">{t.nav.why}</Link>
+          <Link to={link('/enquire')} className="btn btn--gold">{t.nav.touchToday}</Link>
           {SITE.phone && <a className="menu__mail" href={telLink}>{SITE.phone}</a>}
           <a className="menu__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>

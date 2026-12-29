@@ -2,7 +2,8 @@ import { Link, useParams } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import CabinWindow from '../components/CabinWindow.jsx'
 import Closing from '../components/Closing.jsx'
-import { SERVICES, findService } from '../data/services.js'
+import { findService, getServices } from '../data/services.js'
+import { useLang } from '../i18n/index.js'
 import NotFound from './NotFound.jsx'
 
 function Table({ title, columns, rows, note }) {
@@ -28,7 +29,8 @@ function Table({ title, columns, rows, note }) {
 }
 
 export default function Service() {
-  const service = findService(useParams().slug)
+  const { lang, t, link } = useLang()
+  const service = findService(useParams().slug, lang)
   if (!service) return <NotFound />
 
   return (
@@ -38,9 +40,10 @@ export default function Service() {
           <div>
             <h1>{service.name}</h1>
             <p className="lede">{service.lede}</p>
+            {service.alert && <p className="service-hero__alert">{service.alert}</p>}
             <div className="actions">
-              <Link to={`/enquire?service=${service.slug}`} className="btn btn--gold">Request a quote <ArrowRight aria-hidden="true" /></Link>
-              <Link to="/#route" className="btn btn--line">Estimate a route</Link>
+              <Link to={link(`/enquire?service=${service.slug}`)} className="btn btn--gold">{t.services.quote} <ArrowRight aria-hidden="true" /></Link>
+              <Link to={link('/#route')} className="btn btn--line">{t.services.estimate}</Link>
             </div>
           </div>
           <CabinWindow service={service} sizes="(min-width: 760px) 400px, 62vw" eager key={service.slug} />
@@ -69,12 +72,12 @@ export default function Service() {
           {service.table && <Table {...service.table} />}
         </div>
 
-        <nav className="wrap service-more" aria-label="Other services">
-          <h2>Our other services</h2>
+        <nav className="wrap service-more" aria-label={t.services.othersLabel}>
+          <h2>{t.services.others}</h2>
           <ul>
-            {SERVICES.filter((item) => item !== service).map((item) => (
+            {getServices(lang).filter((item) => item !== service).map((item) => (
               <li key={item.slug}>
-                <Link to={`/services/${item.slug}`} className="service-link service-link--small" viewTransition>
+                <Link to={link(`/services/${item.slug}`)} className="service-link service-link--small" viewTransition>
                   <CabinWindow service={item} sizes="110px" />
                   <span className="service-link__text">
                     <strong>{item.name}</strong>

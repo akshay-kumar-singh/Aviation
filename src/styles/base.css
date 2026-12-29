@@ -16,6 +16,8 @@
 
   --display: 'Marcellus', 'Optima', 'Palatino Linotype', serif;
   --text: 'Hind', 'Avenir Next', system-ui, sans-serif;
+  /* Uses the phone's own Hindi letters, so English pages don't load a Hindi font for one button */
+  --text-both: 'Hind', 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
   --voice: 'Playfair Display Variable', 'Georgia', serif;
 
   --pad: clamp(1.25rem, 5vw, 4.5rem);

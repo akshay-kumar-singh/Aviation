@@ -165,7 +165,7 @@
 
 .map__label {
   fill: #fff;
-  font: 500 17px var(--text);
+  font: 500 calc(17px * var(--map-scale, 1)) var(--text);
   paint-order: stroke;
   stroke: var(--night);
   stroke-width: 5px;
@@ -176,11 +176,11 @@
 .map__label--faint {
   fill: #93a2c6;
   font-weight: 400;
-  font-size: 15px;
+  font-size: calc(15px * var(--map-scale, 1));
 }
 
 .map__label--end {
-  font: 400 23px var(--display);
+  font: 400 calc(23px * var(--map-scale, 1)) var(--display);
 }
 
 .map__deck {
@@ -223,15 +223,15 @@
   }
 
   .map__label {
-    font-size: 24px;
+    font-size: calc(24px * var(--map-scale, 1));
   }
 
   .map__label--faint {
-    font-size: 21px;
+    font-size: calc(21px * var(--map-scale, 1));
   }
 
   .map__label--end {
-    font-size: 32px;
+    font-size: calc(32px * var(--map-scale, 1));
   }
 }
 

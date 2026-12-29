@@ -1,83 +1,81 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowLeftRight, ArrowRight } from 'lucide-react'
-import { CITIES } from '../data/airfields.js'
+import { byCode, cityName } from '../data/airfields.js'
+import { useLang } from '../i18n/index.js'
 import { AVERAGES, clockAfter, estimate, formatDuration } from '../lib/route.js'
 import AirBridge from './AirBridge.jsx'
 import CityPicker from './CityPicker.jsx'
 import NameBridge from './NameBridge.jsx'
 
-const byCode = (code) => CITIES.find((city) => city.code === code)
-
 function CityField({ id, label, value, onChange }) {
+  const { lang } = useLang()
   return (
     <div className="route__field">
       <label htmlFor={id}>{label}</label>
-      <CityPicker id={id} value={value.name} onChange={(_, city) => onChange(city)} />
+      <CityPicker id={id} value={cityName(value, lang)} onChange={(_, city) => onChange(city)} />
     </div>
   )
 }
 
 export default function RoutePlanner() {
+  const { lang, t, link } = useLang()
   const [[from, to], setRoute] = useState(() => [byCode('DEL'), byCode('GOI')])
-  const { km, best, minutes } = estimate(from, to)
+  const { km, best, minutes, abroad, helipadOnly, changes } = estimate(from, to)
+  const time = (value) => formatDuration(value, t)
 
   // Choosing the city already at the other end swaps the two.
   const setFrom = (city) => setRoute([city, city.code === to.code ? from : to])
   const setTo = (city) => setRoute([city.code === from.code ? to : from, city])
 
-  const request = `/enquire?${new URLSearchParams({
-    service: best === 'jet' ? 'private-jet-charter' : 'helicopter-charter',
-    from: from.name,
-    to: to.name,
-  })}`
+  const service = helipadOnly ? 'pilgrimage-by-helicopter' : best === 'jet' ? 'private-jet-charter' : 'helicopter-charter'
+  const request = link(`/enquire?${new URLSearchParams({ service, from: from.name, to: to.name })}`)
+
+  let advice = t.route.tooFar
+  if (best === 'both') advice = t.route.change(changes.map((city) => cityName(city, lang)).join(t.route.and))
+  else if (helipadOnly) advice = t.route.helipadOnly
+  else if (best === 'helicopter') advice = t.route.short
+  else if (abroad) advice = t.route.abroad
+  else if (minutes.helicopter) advice = t.route.alsoHelicopter(time(minutes.helicopter))
 
   return (
     <section className="route" id="route" aria-labelledby="route-title">
       <div className="wrap route__grid">
         <div className="route__copy">
           <NameBridge />
-          <h2 id="route-title">Vayu is air. <br />Setu is a bridge.</h2>
-          <p className="lede">Our name is what we do. Pick two cities and see how little of your day the journey takes.</p>
+          <h2 id="route-title">{t.route.title[0]} <br />{t.route.title[1]}</h2>
+          <p className="lede">{t.route.lede}</p>
 
           <div className="route__form">
-            <CityField id="route-from" label="From" value={from} onChange={setFrom} />
+            <CityField id="route-from" label={t.route.from} value={from} onChange={setFrom} />
             <button type="button" className="route__swap" onClick={() => setRoute([to, from])}>
               <ArrowLeftRight aria-hidden="true" />
-              <span className="sr-only">Swap the two cities</span>
+              <span className="sr-only">{t.route.swap}</span>
             </button>
-            <CityField id="route-to" label="To" value={to} onChange={setTo} />
+            <CityField id="route-to" label={t.route.to} value={to} onChange={setTo} />
           </div>
 
           <div className="route__result" aria-live="polite">
             <p className="route__time">
-              <strong>{formatDuration(minutes[best])}</strong> by {best}
+              <strong>{time(minutes[best])}</strong> {t.by[best]}
             </p>
             <p>
-              {km.toLocaleString('en-IN')} km in a straight line. Take off at 9:00 am and you land at about {clockAfter(minutes[best])}.
+              {t.route.distance(km.toLocaleString('en-IN'))}
+              {best !== 'both' && ` ${t.route.landing(clockAfter(0, t), clockAfter(minutes[best], t), abroad)}`}
             </p>
-            <p>
-              {best === 'helicopter'
-                ? 'This hop is too short for a jet to save you any time.'
-                : minutes.helicopter
-                  ? `A helicopter takes about ${formatDuration(minutes.helicopter)}, and can land closer to the door.`
-                  : 'Too far for one helicopter flight, though one can take you on from the airport.'}
-            </p>
+            <p>{advice}</p>
           </div>
 
           <Link to={request} className="btn btn--gold">
-            Request this route <ArrowRight aria-hidden="true" />
+            {t.route.request} <ArrowRight aria-hidden="true" />
           </Link>
-          <p className="route__note">
-            An estimate using average speeds of {AVERAGES.jet.kmh} km/h for a jet and {AVERAGES.helicopter.kmh} km/h for a helicopter, plus time to
-            climb and land. Your quote will have the real timings.
-          </p>
+          <p className="route__note">{t.route.note(AVERAGES.jet.kmh, AVERAGES.helicopter.kmh)}</p>
         </div>
 
         <figure className="route__map">
           <AirBridge from={from} to={to} onPick={setTo} />
           <figcaption>
-            Every dot is an airport, airstrip or helipad in India. <span className="route__hint">Click a city to fly there.</span>
+            {t.route.caption} <span className="route__hint">{t.route.hint}</span>
           </figcaption>
         </figure>
       </div>
